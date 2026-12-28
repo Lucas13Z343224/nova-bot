@@ -28,13 +28,13 @@ def plan_for(day):
     sales, used = [], set()
     def new_amount(side):
         while True:
-            if side == "etsy":                        # Etsy : plus cher, souvent 300-400 €, rarement jusqu'à 1000 €
+            if side == "etsy":                        # Etsy : coeur 80-180 €, rarement jusqu'a 350 €
                 roll = r.random()
-                if roll < 0.62:   euros = int(min(max(r.gauss(350, 50), 250), 470))
-                elif roll < 0.92: euros = r.randint(50, 250)
-                else:             euros = int(r.triangular(500, 1000, 550))
-            else:                                     # eBay : montants plus bas
-                euros = r.randint(15, 129)
+                if roll < 0.62:   euros = int(min(max(r.gauss(120, 25), 80), 180))
+                elif roll < 0.92: euros = r.randint(20, 80)
+                else:             euros = int(r.triangular(180, 350, 220))
+            else:                                     # eBay : montants bas
+                euros = r.randint(8, 65)
             cents = r.choice([90, 99, 50, 80, 95]) if r.random() < 0.4 else r.randint(1, 99)
             a = round(euros + cents / 100, 2)
             if a not in used:
